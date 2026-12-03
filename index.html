@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>COLORIST STUDIO — Персональная колористика, Бишкек</title>
+    <meta name="description" content="Сложные окрашивания, авторские техники, женские стрижки и укладки в Бишкеке. COLORIST STUDIO — цвет, который подчеркивает вашу индивидуальность." />
+    <meta property="og:title" content="COLORIST STUDIO — Бишкек" />
+    <meta property="og:description" content="Персональная колористика, сложные окрашивания и обучение в Бишкеке." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" />
+    <style>
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--background);color:var(--foreground);
+  font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,p,blockquote{margin:0}
+:root{
+  --font-sans:"Manrope",sans-serif;
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --radius:0.25rem;
+  --hero-foreground:oklch(0.98 0.009 80);
+  --champagne:oklch(0.72 0.065 78);
+  --hero-shade:linear-gradient(90deg, oklch(0.18 0.025 50 / 0.46), transparent 80%);
+  --mobile-hero-shade:linear-gradient(0deg, oklch(0.18 0.025 50 / 0.85), oklch(0.18 0.025 50 / 0.05) 85%);
+  --background:oklch(0.975 0.009 80);
+  --foreground:oklch(0.27 0.025 52);
+  --primary:oklch(0.3 0.035 52);
+  --primary-foreground:oklch(0.975 0.009 80);
+  --secondary:oklch(0.94 0.016 77);
+  --muted-foreground:oklch(0.49 0.025 60);
+  --border:oklch(0.87 0.018 75);
+}
+.text-champagne{color:var(--champagne)}
+.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-5{margin-top:20px}
+.mt-6{margin-top:24px}.mt-7{margin-top:28px}.mb-8{margin-bottom:32px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500;
+  padding:15px 26px;border-radius:3px;border:1px solid transparent;transition:.25s}
+.btn svg{width:15px;height:15px}
+.btn-editorial{background:var(--primary);color:var(--primary-foreground)}
+.btn-editorial:hover{background:oklch(0.22 0.03 52)}
+.btn-editorial[disabled]{opacity:.45;cursor:not-allowed}
+.btn-hero{background:var(--hero-foreground);color:var(--primary)}
+.btn-hero:hover{background:#fff}
+.btn-hero-outline{border-color:color-mix(in oklab,var(--hero-foreground) 45%,transparent);
+  color:var(--hero-foreground)}
+.btn-hero-outline:hover{border-color:var(--hero-foreground)}
+.btn-link{background:none;border:0;border-bottom:1px solid var(--champagne);
+  border-radius:0;padding:0 0 3px;color:var(--primary);letter-spacing:1px}
+.btn-icon{width:40px;height:40px;padding:0;border:1px solid var(--border);
+  background:transparent;color:var(--foreground);border-radius:3px}
+.btn-icon svg{width:17px;height:17px}
+.filter-btn{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;padding:11px 20px;
+  border-radius:3px;border:1px solid var(--border);background:transparent;color:var(--foreground)}
+.filter-btn[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground);
+  border-color:var(--primary)}
+
+.dialog-overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;
+  justify-content:center;padding:20px;background:oklch(0.18 0.025 50 / 0.62)}
+.dialog-overlay[data-open="true"]{display:flex}
+.dialog{background:var(--background);border:1px solid var(--border);border-radius:4px;
+  width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;padding:26px}
+.dialog h3{font-family:var(--font-display);font-size:27px;margin-bottom:6px}
+.dialog p{font-size:11px;color:var(--muted-foreground);margin-bottom:18px}
+.dialog img{width:100%;max-height:65dvh;object-fit:contain}
+.dialog-close{margin-top:18px}
+
+.studio-shell {
+  max-width: 1600px;
+  margin: auto;
+}
+.studio-header {
+  height: 96px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+.wordmark span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 6px;
+  margin-top: 9px;
+  text-align: center;
+}
+.studio-nav {
+  display: flex;
+  gap: 27px;
+  font-size: 12px;
+}
+.studio-nav a {
+  padding: 10px 0;
+  transition: color 0.2s;
+}
+.studio-nav a:hover,
+.studio-nav a[data-status="active"] {
+  color: var(--champagne);
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.hero {
+  position: relative;
+  height: 640px;
+  color: var(--hero-foreground);
+  overflow: hidden;
+}
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  position: absolute;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-shade);
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 99px 6%;
+  max-width: 770px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 74px;
+  font-weight: 400;
+  line-height: 1.04;
+  margin: 27px 0 24px;
+}
+.hero h1 em {
+  font-weight: 400;
+}
+.hero-subtitle {
+  font-size: 13px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+}
+.hero-bottom {
+  position: absolute;
+  z-index: 1;
+  bottom: 29px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.specialties {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  min-height: 74px;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 5%;
+  gap: 20px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.specialties i {
+  color: var(--champagne);
+  font-size: 13px;
+  font-style: normal;
+}
+.section {
+  padding: 88px 6%;
+}
+.section-soft {
+  background: var(--secondary);
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+.section h2,
+.page-heading h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.1;
+  margin-top: 14px;
+}
+.section h2 em,
+.page-heading h1 em {
+  font-weight: 400;
+}
+.page-heading {
+  padding: 65px 6% 15px;
+  max-width: 850px;
+}
+.page-heading p:last-child {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  line-height: 1.9;
+}
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.editorial-image {
+  width: 100%;
+  max-height: 570px;
+  object-fit: cover;
+}
+.body-copy {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.95;
+  max-width: 520px;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.service-item {
+  border: 1px solid var(--border);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  min-height: 235px;
+  border-radius: 3px;
+}
+.service-number {
+  font-size: 11px;
+  color: var(--champagne);
+}
+.service-item h3 {
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1.15;
+  margin: 24px 0 12px;
+}
+.service-item p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.8;
+  flex: 1;
+}
+.service-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  font-size: 12px;
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.portfolio-photo {
+  position: relative;
+  overflow: hidden;
+}
+.portfolio-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.portfolio-photo:hover img {
+  transform: scale(1.025);
+}
+.photo-labels {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+.photo-labels span {
+  padding: 6px 14px;
+  background: var(--background);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.portfolio-caption {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.portfolio-caption h3 {
+  font-family: var(--font-display);
+  font-size: 27px;
+}
+.portfolio-caption p {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  margin-top: 7px;
+}
+.demo-note {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.education-band {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.education-band .body-copy,
+.education-band .demo-note {
+  color: var(--primary-foreground);
+  opacity: 0.7;
+}
+.course-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 28px 0;
+  border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 25%, transparent);
+  padding-top: 22px;
+}
+.course-facts span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.65;
+  margin-bottom: 8px;
+}
+.course-facts p {
+  font-size: 13px;
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.review {
+  border-top: 1px solid var(--border);
+  padding-top: 25px;
+}
+.review blockquote {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.4;
+  margin: 14px 0 25px;
+}
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 70px;
+}
+.contact-row {
+  border-top: 1px solid var(--border);
+  padding: 21px 0;
+  display: flex;
+  gap: 15px;
+  align-items: start;
+}
+.contact-row h3 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.contact-row p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.studio-footer {
+  padding: 43px 6% 24px;
+  border-top: 1px solid var(--border);
+}
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--border);
+  margin-top: 36px;
+  padding-top: 20px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.mobile-menu {
+  display: none;
+}
+.mobile-nav {
+  padding: 16px 6% 24px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+}
+.reveal {
+  animation: reveal 0.8s ease-out both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .studio-nav {
+    gap: 16px;
+    font-size: 11px;
+  }
+  .studio-header {
+    gap: 15px;
+  }
+  .wordmark {
+    font-size: 24px;
+  }
+  .hero h1 {
+    font-size: 65px;
+  }
+  .hero-copy {
+    max-width: 640px;
+  }
+  .editorial-grid {
+    gap: 38px;
+  }
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .studio-header {
+    height: 80px;
+    padding: 0 6%;
+  }
+  .wordmark {
+    font-size: 23px;
+  }
+  .wordmark span {
+    font-size: 8px;
+    margin-top: 7px;
+  }
+  .studio-nav,
+  .header-book {
+    display: none;
+  }
+  .mobile-menu {
+    display: inline-flex;
+  }
+  .hero {
+    height: 665px;
+  }
+  .hero-image {
+    object-position: 65% center;
+  }
+  .hero::after {
+    background: var(--mobile-hero-shade);
+  }
+  .hero-copy {
+    padding: 255px 6% 0;
+  }
+  .hero h1 {
+    font-size: 46px;
+    line-height: 1.05;
+    margin: 19px 0 18px;
+  }
+  .hero .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+  .hero-subtitle {
+    font-size: 11px;
+    max-width: 255px;
+  }
+  .hero-actions {
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-bottom {
+    bottom: 21px;
+    font-size: 8px;
+  }
+  .specialties {
+    min-height: 65px;
+    gap: 10px;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+    flex-wrap: wrap;
+  }
+  .specialties span:last-child,
+  .specialties i:last-of-type {
+    display: none;
+  }
+  .section {
+    padding: 55px 6%;
+  }
+  .section h2,
+  .page-heading h1 {
+    font-size: 40px;
+  }
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .editorial-grid,
+  .booking-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .editorial-image {
+    max-height: 420px;
+  }
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .service-item {
+    min-height: 205px;
+    padding: 24px;
+  }
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 33px;
+  }
+  .portfolio-caption h3 {
+    font-size: 25px;
+  }
+  .review-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .review blockquote {
+    font-size: 26px;
+  }
+  .page-heading {
+    padding-top: 42px;
+  }
+  .footer-top {
+    align-items: start;
+    flex-direction: column;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-actions > a {
+    font-size: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+
+    <div class="studio-shell">
+      <header class="studio-header">
+        <a href="#top" class="wordmark" aria-label="COLORIST STUDIO — главная">COLORIST<span>STUDIO</span></a>
+        <nav class="studio-nav" aria-label="Основная навигация">
+          <a href="#about">О колористе</a>
+          <a href="#services">Услуги</a>
+          <a href="#portfolio">Портфолио</a>
+          <a href="#education">Обучение</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+        <a class="btn btn-editorial header-book" href="#contact">Записаться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="btn-icon mobile-menu" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </header>
+
+      <nav id="mobile-navigation" class="mobile-nav" aria-label="Мобильная навигация" hidden>
+        <a href="#about">О колористе</a>
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#education">Обучение</a>
+        <a href="#contact">Контакты</a>
+        <a class="btn btn-editorial" href="#contact">Записаться на процедуру</a>
+      </nav>
+
+      <main id="top">
+        <section class="hero">
+          <img class="hero-image" src="colorist-editorial.jpg" width="1920" height="1280" alt="Глянцевые каштановые волосы с мягкими карамельными переливами" />
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Персональная колористика · Бишкек</p>
+            <h1>Цвет, который<br />подчеркивает вашу<br /><em>индивидуальность</em></h1>
+            <p class="hero-subtitle">Сложные окрашивания, стрижки и укладки в Бишкеке</p>
+            <div class="hero-actions">
+              <a class="btn btn-hero" href="#contact">Записаться на процедуру</a>
+              <a class="btn btn-hero-outline" href="#portfolio">Посмотреть работы</a>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <span>Бережно к волосам. Внимательно к вам.</span>
+            <span aria-hidden="true">↓</span>
+          </div>
+        </section>
+
+        <div class="specialties">
+          <span>Авторские техники</span><i>✧</i>
+          <span>Индивидуальный подход</span><i>✧</i>
+          <span>Бережное окрашивание</span><i>✧</i>
+          <span>Естественная красота</span>
+        </div>
+
+        <section class="section editorial-grid" id="about">
+          <div>
+            <p class="eyebrow">Философия цвета</p>
+            <h2>Не просто оттенок.<br /><em>Ваша история.</em></h2>
+            <p class="body-copy mt-6">Красивый цвет начинается с внимания к вам. К вашему характеру, ритму жизни, природной красоте. Не повторить чужой образ — найти именно ваш.</p>
+            <p class="body-copy mt-4">В основе каждого преображения — персональная консультация, бережное отношение к волосам и тонкая работа с оттенками.</p>
+            <p class="demo-note mt-7">Имя колориста, профессиональный путь и квалификация будут добавлены здесь.</p>
+          </div>
+          <div>
+            <img src="studio-detail.jpg" width="1024" height="1280" loading="lazy" alt="Тонкая работа кистью с прядью каштановых волос" class="editorial-image" />
+            <p class="demo-note mt-3">Иллюстрация подхода к работе</p>
+          </div>
+        </section>
+
+        <section class="section section-soft" id="services">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Искусство преображения</p>
+              <h2>Услуги <em>студии</em></h2>
+            </div>
+          </div>
+          <div class="service-grid">
+        <article class="service-item">
+          <span class="service-number">01</span>
+          <h3>Сложное окрашивание</h3>
+          <p>Многогранный цвет, мягкие переходы и индивидуальный рисунок прядей.</p>
+          <div class="service-foot"><span>от 8 000 сом</span></div>
+        </article>
+        <article class="service-item">
+          <span class="service-number">02</span>
+          <h3>Окрашивание в один тон</h3>
+          <p>Глубокий, выразительный оттенок и естественный блеск волос.</p>
+          <div class="service-foot"><span>от 4 000 сом</span></div>
+        </article>
+        <article class="service-item">
+          <span class="service-number">03</span>
+          <h3>Женские стрижки</h3>
+          <p>Форма, которая подчеркивает черты лица и легко живет каждый день.</p>
+          <div class="service-foot"><span>от 2 000 сом</span></div>
+        </article>
+        <article class="service-item">
+          <span class="service-number">04</span>
+          <h3>Укладки</h3>
+          <p>Небрежные волны, гладкие линии или образ для особенного события.</p>
+          <div class="service-foot"><span>от 1 500 сом</span></div>
+        </article>
+        <article class="service-item">
+          <span class="service-number">05</span>
+          <h3>Индивидуальное обучение колористике</h3>
+          <p>Персональная программа по колористике для практикующих мастеров.</p>
+          <div class="service-foot"><span>Стоимость уточняется</span></div>
+        </article>
+          </div>
+          <p class="demo-note mt-6">Демонстрационные цены, не публичная оферта. Актуальная стоимость будет указана после подтверждения мастером.</p>
+          <p class="body-copy mt-5">Стоимость окрашивания зависит от длины, густоты и состояния волос. Обсудим желаемый результат и точную стоимость на консультации.</p>
+        </section>
+
+        <section class="section" id="portfolio">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Палитра индивидуальности</p>
+              <h2>Цвет говорит <em>за вас</em></h2>
+            </div>
+          </div>
+          <div class="mb-8" role="group" aria-label="Фильтр работ">
+            <button class="filter-btn" data-filter="Все" aria-pressed="true">Все</button>
+            <button class="filter-btn" data-filter="Балаяж" aria-pressed="false">Балаяж</button>
+            <button class="filter-btn" data-filter="Блонд" aria-pressed="false">Блонд</button>
+          </div>
+          <div class="portfolio-grid">
+            <article data-category="Балаяж">
+              <div class="portfolio-photo">
+                <img src="balayage-transformation.jpg" width="1024" height="1280" loading="lazy" alt="Мягкий карамельный балаяж: сравнение волос до и после окрашивания" />
+                <div class="photo-labels"><span>ДО</span><span>ПОСЛЕ</span></div>
+              </div>
+              <div class="portfolio-caption">
+                <div>
+                  <h3>Мягкий карамельный балаяж</h3>
+                  <p>Сложное окрашивание · Теплые оттенки</p>
+                </div>
+                <button class="btn-icon" data-open="Мягкий карамельный балаяж" data-src="balayage-transformation.jpg" aria-label="Открыть фото: Мягкий карамельный балаяж">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </article>
+            <article data-category="Блонд">
+              <div class="portfolio-photo">
+                <img src="blonde-transformation.jpg" width="1024" height="1280" loading="lazy" alt="Чистый жемчужный блонд: сравнение волос до и после окрашивания" />
+                <div class="photo-labels"><span>ДО</span><span>ПОСЛЕ</span></div>
+              </div>
+              <div class="portfolio-caption">
+                <div>
+                  <h3>Чистый жемчужный блонд</h3>
+                  <p>Сложное окрашивание · Холодные оттенки</p>
+                </div>
+                <button class="btn-icon" data-open="Чистый жемчужный блонд" data-src="blonde-transformation.jpg" aria-label="Открыть фото: Чистый жемчужный блонд">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+          <p class="demo-note mt-7">Демонстрационная галерея: изображения созданы для иллюстрации. Реальные работы колориста будут добавлены позже.</p>
+        </section>
+
+        <section class="section education-band editorial-grid" id="education">
+          <div>
+            <p class="eyebrow text-champagne">Для тех, кто создает красоту</p>
+            <h2>Чувствовать цвет.<br /><em>Создавать уверенно.</em></h2>
+          </div>
+          <div>
+            <p class="body-copy">Индивидуальное обучение колористике — пространство для профессионального роста. От понимания цвета до осознанной работы с авторскими техниками.</p>
+            <div class="course-facts">
+              <div><span>Формат</span><p>Индивидуально, в студии</p></div>
+              <div><span>Для кого</span><p>Для практикующих мастеров</p></div>
+              <div><span>Программа</span><p>Теория цвета и практика</p></div>
+              <div><span>Продолжительность</span><p>Будет уточнена</p></div>
+            </div>
+            <p class="demo-note">Демонстрационное описание курса. Программа, даты, стоимость и условия участия ожидают подтверждения мастером.</p>
+            <a class="btn btn-hero mt-7" href="#contact">Записаться на обучение</a>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Впечатления</p>
+              <h2>Красота, которую <em>чувствуют</em></h2>
+            </div>
+            <p class="demo-note">Демонстрационные отзывы</p>
+          </div>
+          <div class="review-grid">
+            <article class="review">
+              <span class="text-champagne">❝</span>
+              <blockquote>«Именно тот оттенок, о котором я мечтала. Мягкий, естественный и по-настоящему мой».</blockquote>
+              <p class="demo-note">Пример отзыва · Не является отзывом клиента</p>
+            </article>
+            <article class="review">
+              <span class="text-champagne">❝</span>
+              <blockquote>«Когда мастер слышит тебя и замечает детали, результат становится чем-то большим, чем просто цвет».</blockquote>
+              <p class="demo-note">Пример отзыва · Не является отзывом клиента</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section-soft booking-layout" id="contact">
+          <div>
+            <p class="eyebrow">Время для себя</p>
+            <h2>Ваш новый цвет<br /><em>начинается здесь</em></h2>
+            <p class="body-copy mt-6">Расскажите о своих пожеланиях — вместе найдем оттенок, который подчеркнет вашу индивидуальность.</p>
+            <button class="btn btn-editorial mt-7" disabled>Записаться в WhatsApp</button>
+            <p class="demo-note mt-3">Запись станет доступна после добавления номера мастера.</p>
+          </div>
+          <div>
+            <div class="contact-row">
+              <span class="text-champagne">◎</span>
+              <div><h3>Бишкек, Кыргызстан</h3><p>Адрес студии будет добавлен</p></div>
+            </div>
+            <div class="contact-row">
+              <span class="text-champagne">✆</span>
+              <div><h3>WhatsApp</h3><p>+996 ___ ___ ___ · номер уточняется</p></div>
+            </div>
+            <div class="contact-row">
+              <span class="text-champagne">◈</span>
+              <div><h3>Instagram</h3><p>Ссылка на профиль будет добавлена</p></div>
+            </div>
+            <div class="contact-row">
+              <span class="text-champagne">✧</span>
+              <div><h3>Персональная консультация</h3><p>Точное время визита согласовывается с мастером.</p></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="studio-footer">
+        <div class="footer-top">
+          <a href="#top" class="wordmark">COLORIST<span>STUDIO</span></a>
+          <p class="demo-note">Индивидуальность в каждом оттенке.<br />Бишкек, Кыргызстан</p>
+          <a class="btn btn-link" href="#contact">Начать с консультации</a>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 COLORIST STUDIO</span>
+          <span>Персональная колористика · Бишкек</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="dialog-overlay" id="lightbox" data-open="false">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <h3 id="lightbox-title">Работа</h3>
+        <p>Демонстрационное изображение · До и после</p>
+        <img id="lightbox-image" src="" alt="" />
+        <button class="btn btn-editorial dialog-close" id="lightbox-close">Закрыть</button>
+      </div>
+    </div>
+
+    
+    <script>
+      const toggle = document.getElementById("menu-toggle");
+      const mobileNav = document.getElementById("mobile-navigation");
+      toggle.addEventListener("click", () => {
+        const open = mobileNav.hasAttribute("hidden");
+        if (open) mobileNav.removeAttribute("hidden");
+        else mobileNav.setAttribute("hidden", "");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      mobileNav.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          mobileNav.setAttribute("hidden", "");
+          toggle.setAttribute("aria-expanded", "false");
+        })
+      );
+
+      const works = document.querySelectorAll(".portfolio-grid article");
+      document.querySelectorAll(".filter-btn").forEach((button) =>
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === button))
+          );
+          const value = button.dataset.filter;
+          works.forEach((work) => {
+            const show = value === "Все" || work.dataset.category === value;
+            work.style.display = show ? "" : "none";
+          });
+        })
+      );
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      document.querySelectorAll("[data-open]").forEach((button) =>
+        button.addEventListener("click", () => {
+          lightboxTitle.textContent = button.dataset.open;
+          lightboxImage.src = button.dataset.src;
+          lightboxImage.alt = button.dataset.open;
+          lightbox.dataset.open = "true";
+        })
+      );
+      const closeLightbox = () => (lightbox.dataset.open = "false");
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+      });
+    </script>
+
+
+  </body>
+</html>
